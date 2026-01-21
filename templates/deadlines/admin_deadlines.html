@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex flex-col sm:flex-row justify-between items-center mb-8">
+    <h2 class="text-3xl font-bold text-gray-900">Admin Dashboard</h2>
+    <a href="{% url 'add_deadline' %}"
+        class="mt-4 sm:mt-0 bg-blue-600 text-white px-5 py-2.5 rounded-lg shadow-md hover:bg-blue-700 transition flex items-center">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+        </svg>
+        Add Deadline
+    </a>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-gray-50 border-b border-gray-100">
+                    <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Title</th>
+                    <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Subject</th>
+                    <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Due Date</th>
+                    <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider text-right">
+                        Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+                {% for d in deadlines %}
+                <tr class="hover:bg-gray-50 transition-colors">
+                    <td class="px-6 py-4 text-sm font-medium text-gray-900">{{ d.title }}</td>
+                    <td class="px-6 py-4 text-sm text-gray-600">{{ d.subject }}</td>
+                    <td
+                        class="px-6 py-4 text-sm {% if d.is_urgent %}text-red-600 font-bold{% else %}text-gray-600{% endif %}">
+                        {{ d.days_left }}</td>
+                    <td class="px-6 py-4 text-right space-x-2">
+                        <a href="{% url 'edit_deadline' d.id %}"
+                            class="inline-block text-indigo-600 hover:text-indigo-900 font-medium text-sm">Edit</a>
+                        <span class="text-gray-300">|</span>
+                        <a href="{% url 'delete_deadline' d.id %}"
+                            class="inline-block text-red-600 hover:text-red-900 font-medium text-sm">Delete</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="px-6 py-12 text-center text-gray-500">
+                        No deadlines found. Add one to get started!
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex justify-center items-center min-h-[60vh]">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-extrabold text-gray-900">Welcome Back</h2>
+            <p class="text-sm text-gray-500 mt-2">Please sign in to your account</p>
+        </div>
+
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+
+            {% if form.errors %}
+            <div class="bg-red-50 text-red-600 p-3 rounded-lg text-sm">
+                Invalid username or password.
+            </div>
+            {% endif %}
+
+            <!-- Render form fields manually for better styling or use loops if standard -->
+            {% for field in form %}
+            <div>
+                <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                    {{ field.label }}
+                </label>
+                <!-- Add Tailwind classes to inputs via logic or just wrap them. 
+                     Since we can't easily add classes to Django form widgets without changing python code,
+                     we will style standard inputs via global CSS or wrap them. 
+                     Ideally, we'd use django-widget-tweaks or modify forms.py.
+                     For now, we rely on a dirty trick: CSS targeting input types within the form.
+                -->
+                <div class="mt-1">
+                    {{ field }}
+                </div>
+                {% if field.help_text %}
+                <p class="mt-1 text-xs text-gray-500">{{ field.help_text }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <button type="submit"
+                class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition">
+                Sign In
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Add some scoped styles for the django form inputs since we can't easily change the classes in the template without a library -->
+<style>
+    form input[type="text"],
+    form input[type="password"],
+    form input[type="email"] {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.5rem;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    form input:focus {
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+</style>
+{% endblock %}
